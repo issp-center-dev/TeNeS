@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-14]
+        os: [macos-26, macos-15]
         compiler: [c++, g++-15, g++-13]
         # Five jobs, not six: a macOS runner concurrency of five means a sixth
         # job waits for one of the others to finish, and that wait lands on the
@@ -21,7 +21,7 @@ jobs:
         # 477 s.  g++-13 is the combination to drop on one OS because it still
         # runs on the other; Apple clang and g++-15 stay on both.
         exclude:
-          - os: macos-14
+          - os: macos-15
             compiler: g++-13
 
     steps:
